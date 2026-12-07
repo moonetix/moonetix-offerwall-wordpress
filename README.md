@@ -57,7 +57,7 @@ sequenceDiagram
 1. In WordPress, go to Plugins, Add New Plugin, search for **Moonetix Offerwall**, install it and activate it. You can also get it from [WordPress.org](https://wordpress.org/plugins/moonetix-offerwall/) or as a zip from [Releases](https://github.com/moonetix/moonetix-offerwall-wordpress/releases).
 2. Updates arrive in your WordPress admin like for any other plugin from the directory.
 3. Open Settings, Moonetix Offerwall, and paste your App ID, link hash salt and postback secret key. Each field says where to find it in your Moonetix dashboard.
-4. Copy the postback URL from the plugin into the Postback page of your Moonetix dashboard, and send a test postback.
+4. Copy the postback URL from the plugin into the Postback section of your offerwall in the Moonetix dashboard, and send a test postback.
 5. Click **Create the Earn page**, check the draft, and publish it.
 
 Full setup guide: [docs.moonetix.com/wordpress](https://docs.moonetix.com/wordpress)
@@ -80,7 +80,7 @@ Everything lives in one option, `moonetix_offerwall_settings`, edited under Sett
 | --- | --- | --- |
 | App ID | empty | Offerwalls, Copy ID next to your offerwall |
 | Link hash salt | empty | Your offerwall, Integration, Link security. Can come from `MOONETIX_OFFERWALL_LINK_SALT`. |
-| Postback secret key | empty | Postback page. Can come from `MOONETIX_OFFERWALL_POSTBACK_KEY`. Without it every postback gets 503. |
+| Postback secret key | empty | Your offerwall, Postback. Can come from `MOONETIX_OFFERWALL_POSTBACK_KEY`. Without it every postback gets 503. |
 | Rewards go to | Built-in balance | myCRED (point type), GamiPress (points type) or TeraWallet appear when that plugin is active. TeraWallet uses a points-per-currency-unit rate, default 1. |
 | Who can earn | All logged-in users | Or only the roles you tick. Others see your "members only" message. |
 | Height | 900 | Offerwall height in pixels, 400 to 3000 |
@@ -98,7 +98,7 @@ define( 'MOONETIX_OFFERWALL_POSTBACK_KEY', '...' );
 
 ## Postback endpoint
 
-The settings page shows the full URL to paste into the Postback page of your dashboard:
+The settings page shows the full URL to paste into the Postback section of your offerwall:
 
 ```
 https://your-site.example/wp-json/moonetix-offerwall/v1/postback?user_id={user_id}&transaction_id={transaction_id}&reward={reward}&status={status}&hash={hash}&offer_name={offer_name}&offer_id={offer_id}&payout={payout}&country={country}&device={device}
@@ -127,7 +127,7 @@ Moonetix retries a postback that did not get a 2xx answer, so a reward refused w
 
 ## Testing
 
-1. Paste the postback URL into your dashboard. On the Postback page, or under Offerwalls, your offerwall, Integration, click **Send a test postback**.
+1. Paste the postback URL into your dashboard. In the Postback section of your offerwall, or under Integration, click **Send a test postback**.
 2. Send status 1 with the WordPress user ID of a test account. The Postbacks tab shows Credited and the balance goes up.
 3. Send status 2. Every dashboard test gets a new `test_` transaction ID, so this reversal has no credit to take back: it answers 200 with `ignored` and the balance does not move.
 4. Open the Earn page from a normal home or mobile connection. Over a VPN or a proxy the offerwall shows a block page instead of offers.
@@ -149,7 +149,7 @@ Remove the test rewards afterwards. CI runs `php -l` on every file with PHP 7.4 
 | "Link not valid" inside the offerwall | The link hash salt does not match. Copy it again from Integration, Link security. |
 | The offerwall frame stays empty | The website registered for your offerwall is not this site, or the page is not on HTTPS. |
 | Test postbacks never reach the Postbacks tab | A security plugin, firewall or host blocks the WordPress REST API. Allow the `moonetix-offerwall` route. The status box has a Test the postback URL button. |
-| Postbacks get 403 | The postback secret key in the plugin is not the one on your Postback page. |
+| Postbacks get 403 | The postback secret key in the plugin is not the one in the Postback section of your offerwall. |
 | Postbacks get 503 | The postback secret key is empty, or the points plugin you chose is not active. |
 | Users see "available to members only" | Their role is not ticked under Who can earn. |
 

@@ -67,9 +67,9 @@ The setup guide at https://docs.moonetix.com/wordpress covers every step and set
 
 1. Install and activate the plugin.
 2. In your Moonetix dashboard, create an offerwall for your website.
-3. Go to Settings, Moonetix Offerwall, and copy three values from your Moonetix dashboard: the App ID (Offerwalls, Copy ID next to your offerwall), the link hash salt (your offerwall, Integration, 2. Link security), and the postback secret key (Postback in the menu). Each field in the settings says exactly where to find it.
+3. Go to Settings, Moonetix Offerwall, and copy three values from your Moonetix dashboard: the App ID (Offerwalls, Copy ID next to your offerwall), the link hash salt (your offerwall, Integration, 2. Link security), and the postback secret key (your offerwall, Postback). Each field in the settings says exactly where to find it.
 4. Choose where rewards go: the built-in balance, myCRED, GamiPress, or TeraWallet. Optionally, choose who can earn and how the Earn button shows.
-5. Copy the postback URL from the settings page and paste it into the Postback URL field of your offerwall on the Postback page of your Moonetix dashboard. Open Send a test postback there and send one and check that it shows up on the Postbacks tab, and that the status box says "Everything is set up".
+5. Copy the postback URL from the settings page and paste it into the Postback URL field in the Postback section of your offerwall in the Moonetix dashboard. Send a test postback there and check that it shows up on the Postbacks tab, and that the status box says "Everything is set up".
 6. Click "Create the Earn page" in the settings, check the draft, and publish it. Or add the Moonetix Offerwall block, or the `[moonetix_offerwall]` shortcode, to any page.
 
 == Frequently Asked Questions ==

@@ -408,7 +408,7 @@ class Moonetix_Offerwall_Admin {
 				</div>
 				<?php
 				self::secret_field( 'link_salt', __( 'Link hash salt', 'moonetix-offerwall' ), __( 'In your Moonetix dashboard, open Offerwalls, then your offerwall, Integration, 2. Link security, and click Copy next to Link hash salt. It signs the offerwall link of every user, so nobody can open it as someone else.', 'moonetix-offerwall' ) );
-				self::secret_field( 'postback_key', __( 'Postback secret key', 'moonetix-offerwall' ), __( 'In your Moonetix dashboard, open Postback in the menu and copy the Postback secret key of this offerwall. Every postback is checked with it, so only Moonetix can credit points.', 'moonetix-offerwall' ) );
+				self::secret_field( 'postback_key', __( 'Postback secret key', 'moonetix-offerwall' ), __( 'In your Moonetix dashboard, open Offerwalls, your offerwall, Postback, and copy the Postback secret key. Every postback is checked with it, so only Moonetix can credit points.', 'moonetix-offerwall' ) );
 				?>
 				<div class="mxow-field">
 					<label for="mxow-pb-url"><?php esc_html_e( 'Your postback URL', 'moonetix-offerwall' ); ?></label>
@@ -416,7 +416,7 @@ class Moonetix_Offerwall_Admin {
 						<input type="text" class="large-text code" id="mxow-pb-url" readonly value="<?php echo esc_attr( Moonetix_Offerwall_Postback::url_template() ); ?>">
 						<button type="button" class="button" data-mxow-copy="mxow-pb-url" data-done="<?php esc_attr_e( 'Copied', 'moonetix-offerwall' ); ?>"><?php esc_html_e( 'Copy', 'moonetix-offerwall' ); ?></button>
 					</div>
-					<p class="description"><?php esc_html_e( 'Click Copy. In your Moonetix dashboard, open Postback in the menu, paste it into the Postback URL field of this offerwall, and save. Then open Send a test postback there and send one: it shows up on the Postbacks tab of this plugin.', 'moonetix-offerwall' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Click Copy. In your Moonetix dashboard, open Offerwalls, your offerwall, Postback, paste it into the Postback URL field, and save. Then send a test postback there: it shows up on the Postbacks tab of this plugin.', 'moonetix-offerwall' ); ?></p>
 				</div>
 				<p class="mxow-muted mxow-small"><?php esc_html_e( 'Optional, for developers: define MOONETIX_OFFERWALL_LINK_SALT and MOONETIX_OFFERWALL_POSTBACK_KEY in wp-config.php to keep the keys out of the database.', 'moonetix-offerwall' ); ?></p>
 			</section>
@@ -780,7 +780,7 @@ class Moonetix_Offerwall_Admin {
 				</p>
 			</div>
 			<?php if ( ! $rows ) : ?>
-				<p class="mxow-empty"><?php echo '' !== $q || $filter > 0 ? esc_html__( 'Nothing found.', 'moonetix-offerwall' ) : esc_html__( 'No postbacks yet. Send a test postback from the Postback page of your Moonetix dashboard.', 'moonetix-offerwall' ); ?></p>
+				<p class="mxow-empty"><?php echo '' !== $q || $filter > 0 ? esc_html__( 'Nothing found.', 'moonetix-offerwall' ) : esc_html__( 'No postbacks yet. Send a test postback from the Postback section of your offerwall in the Moonetix dashboard.', 'moonetix-offerwall' ); ?></p>
 			<?php else : ?>
 			<div class="mxow-table-wrap">
 			<table class="widefat striped mxow-table">
@@ -1005,7 +1005,7 @@ class Moonetix_Offerwall_Admin {
 		$out[] = isset( $dests[ $s['destination'] ] ) ? array( 'ok', __( 'The place for rewards is available', 'moonetix-offerwall' ), $dests[ $s['destination'] ] ) : array( 'bad', __( 'The plugin chosen for rewards is not active', 'moonetix-offerwall' ), __( 'Activate it again or choose another option.', 'moonetix-offerwall' ) );
 		$out[] = 0 === strpos( home_url(), 'https://' ) ? array( 'ok', __( 'The site uses HTTPS', 'moonetix-offerwall' ), '' ) : array( 'bad', __( 'The site does not use HTTPS', 'moonetix-offerwall' ), __( 'The offerwall only loads on https pages.', 'moonetix-offerwall' ) );
 		$last  = Moonetix_Offerwall_Ledger::recent( 1 );
-		$out[] = $last ? array( 'ok', __( 'Postbacks arrive', 'moonetix-offerwall' ), sprintf( /* translators: %s: date and time. */ __( 'Last one: %s', 'moonetix-offerwall' ), get_date_from_gmt( $last[0]['created_at'], get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ) ) ) : array( 'warn', __( 'No postback has arrived yet', 'moonetix-offerwall' ), __( 'Send a test postback from the Postback page of your Moonetix dashboard.', 'moonetix-offerwall' ) );
+		$out[] = $last ? array( 'ok', __( 'Postbacks arrive', 'moonetix-offerwall' ), sprintf( /* translators: %s: date and time. */ __( 'Last one: %s', 'moonetix-offerwall' ), get_date_from_gmt( $last[0]['created_at'], get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ) ) ) : array( 'warn', __( 'No postback has arrived yet', 'moonetix-offerwall' ), __( 'Send a test postback from the Postback section of your offerwall in the Moonetix dashboard.', 'moonetix-offerwall' ) );
 		if ( $remote ) {
 			$res  = wp_remote_get( rest_url( Moonetix_Offerwall_Postback::NAMESPACE_V1 . '/postback' ), array( 'timeout' => 10 ) );
 			$code = is_wp_error( $res ) ? 0 : (int) wp_remote_retrieve_response_code( $res );

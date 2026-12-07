@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). The same list ships in `readme.txt` for WordPress.org.
 
+## [Unreleased]
+
+### Changed
+
+- The settings page and the readme say where the postback URL and secret key are now: in the Postback section of your offerwall.
+
 ## [1.0.1] - 2026-11-27
 
 ### Changed
